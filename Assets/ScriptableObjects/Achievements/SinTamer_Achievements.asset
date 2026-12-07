@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fa81cc34857e0f4bbef688c464fdc28, type: 3}
+  m_Name: SinTamer_Achievements
+  m_EditorClassIdentifier: 
+  lockedIconSprite: {fileID: 21300000, guid: 5e2f34c1322053945a7e429260ce88e9, type: 3}
+  entries:
+  - id: ACH_SINTAMER
+    title: SIN TAMER
+    subtitle: "\xC1c Qu\u1EF7 B\u1EAFt \u0110\u1EA7u Cu\u1ED9c Chinh Ph\u1EA1t"
+    description: "Ho\xE0n th\xE0nh M\xE0n 1."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: ca4888e3b9098e44f88ffe3cd31f8383, type: 3}
+  - id: ACH_SLOTHTAMER
+    title: SLOTH TAMER
+    subtitle: "Gi\u1EA5c Ng\u1EE7 Ng\xE0n N\u0103m"
+    description: "Chinh ph\u1EE5c Belphegor t\u1EA1i M\xE0n 3."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: d5d66784b59288f4f8c409d28aa526ef, type: 3}
+  - id: ACH_GREEDTAMER
+    title: GREED TAMER
+    subtitle: "Kho B\xE1u V\xF4 Gi\xE1"
+    description: "Chi\xEAu m\u1ED9 N\u1EEF B\xE1 T\u01B0\u1EDBc Mammon t\u1EA1i M\xE0n
+      6."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: 83a607054b52cd84b8ca9d9b51bc3bd0, type: 3}
+  - id: ACH_HEAVENTAMER
+    title: HEAVEN TAMER
+    subtitle: "\u0110o\u1EA1n Tuy\u1EC7t Xi\u1EC1ng X\xEDch"
+    description: "\u0110\xE1nh b\u1EA1i C\u1ED7 M\xE1y Ph\u1EABn N\u1ED9 v\xE0 chi\xEAu
+      m\u1ED9 Behemoth t\u1EA1i M\xE0n 10."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: 1d99aefb0775ec444a75cbfe7d378431, type: 3}
+  - id: ACH_QUEENTAMER
+    title: QUEEN TAMER
+    subtitle: "L\u1EDDi Th\u1EC1 D\u01B0\u1EDBi \xC1nh N\u1EBFn"
+    description: "Ch\u1ECDn \u1EDF l\u1EA1i c\xF9ng Th\u1EA5t \u0110\u1EA1i T\u1ED9i
+      b\xEAn b\xE0n ti\u1EC7c b\xE1nh k\u1EBFp & r\u01B0\u1EE3u vang."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: f7134d1f4dd1d51438204c4cf4f42975, type: 3}
+  - id: ACH_LIFETAMER
+    title: LIFE TAMER
+    subtitle: "Kh\xFAc Nh\u1EA1c H\u1ED3i Sinh (B\xED m\u1EADt)"
+    description: "Ch\u1ECDn quay tr\u1EDF v\u1EC1 th\u1EBF gi\u1EDBi c\u0169 \u1EDF
+      ng\xE3 r\u1EBD \u0111\u1ECBnh m\u1EC7nh cu\u1ED1i c\xF9ng."
+    isSecret: 1
+    iconSprite: {fileID: 21300000, guid: 0db7dd0882193c34ca0b026b7eef91f3, type: 3}
+  - id: ACH_BATTLETAMER
+    title: BATTLE TAMER
+    subtitle: "V\u0169 \u0110i\u1EC7u Gi\u1EEFa L\u1EB1n X\xEDch"
+    description: "V\u01B0\u1EE3t qua M\xE0n 10 (Sin Machine) m\xE0 kh\xF4ng t\u1EED
+      n\u1EA1n l\u1EA7n n\xE0o."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: 3d88fa98429733c47ac79e0d697fe570, type: 3}
+  - id: ACH_PUZZLETAMER
+    title: PUZZLE TAMER
+    subtitle: "B\u1EADc Th\u1EA7y Gi\u1EA3i \u0110\u1ED1"
+    description: "Chi\xEAu m\u1ED9 \u0111\u1EA7y \u0111\u1EE7 c\u1EA3 5 n\u1EEF qu\u1EF7:
+      Belphegor, Imper, Mammon, Imphero, Behemoth."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: 81f239d5724486b4d942f711a8c962a0, type: 3}
+  - id: ACH_PATHTAMER
+    title: PATH TAMER
+    subtitle: "B\u01B0\u1EDBc Ch\xE2n Ho\xE0n H\u1EA3o"
+    description: "V\u01B0\u1EE3t qua b\u1EA5t k\u1EF3 m\xE0n gi\u1EA3i \u0111\u1ED1
+      n\xE0o \u0111\xFAng b\u1EB1ng s\u1ED1 b\u01B0\u1EDBc t\u1ED1i \u01B0u."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: 555f4f308b39dfe44acd1b7971f71217, type: 3}
+  - id: ACH_SHATTERTAMER
+    title: SHATTER TAMER
+    subtitle: "Ng\xE0n L\u1EA7n Ng\xE3 Xu\u1ED1ng (B\xED m\u1EADt)"
+    description: "Th\u1EED th\xE1ch \xFD ch\xED: nh\u1EA5n R (Reset) ho\u1EB7c t\u1EED
+      n\u1EA1n \u0111\u1EE7 10 l\u1EA7n."
+    isSecret: 1
+    iconSprite: {fileID: 21300000, guid: 0c6af9347a13bf54081b836a47fcbbc6, type: 3}
+  - id: ACH_GATETAMER
+    title: GATE TAMER
+    subtitle: "\u0110\xF4i Ch\xE2n Nhanh Nh\u1EB9n"
+    description: "Ch\u1EA1m b\u1EABy gai \xEDt nh\u1EA5t 10 l\u1EA7n m\xE0 v\u1EABn
+      ki\xEAn c\u01B0\u1EDDng ti\u1EBFn b\u01B0\u1EDBc."
+    isSecret: 0
+    iconSprite: {fileID: 21300000, guid: 471653cdd56a8c345a5b26b21fc8e180, type: 3}
+  - id: ACH_ABYSSTAMER
+    title: ABYSS TAMER
+    subtitle: "L\u1EF1a Ch\u1ECDn \u0110\u1ECBnh M\u1EC7nh (B\xED m\u1EADt)"
+    description: "G\u1EB7p \xEDt nh\u1EA5t 1 k\u1EBFt c\u1EE5c Bad Ending trong l\xFAc
+      \u0111\u1ED1i tho\u1EA1i v\u1EDBi N\u1EEF Qu\u1EF7."
+    isSecret: 1
+    iconSprite: {fileID: 21300000, guid: ceac94089838c4842b32298aeab3dc01, type: 3}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c426e014b1c31343a441517ef617e21, type: 3}
+  m_Name: Level_07_L03_1
+  m_EditorClassIdentifier: 
+  levelCode: L03_1
+  levelName: "B\xECnh Nguy\xEAn Tro B\u1EE5i (M\xE0n 7)"
+  chapter: 3
+  phase: 1
+  sinType: 3
+  bossId: 
+  isSinMachineBoss: 0
+  maxTurns: 45
+  parMoves: 40
+  width: 11
+  height: 11
+  backdropSprite: {fileID: 21300000, guid: dc3022af6c155f749801647c2ab2a956, type: 3}
+  layout:
+  - '###########'
+  - '###.P.#####'
+  - '###$SBBSE.#'
+  - '#S$SEBBEB.#'
+  - '#ESB$SSEB##'
+  - '#SS.#B$ES##'
+  - '#ES.##ES.##'
+  - '#KS###S$S##'
+  - '######ESB##'
+  - '######SDO##'
+  - '###########'

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c426e014b1c31343a441517ef617e21, type: 3}
+  m_Name: Level_10_L03_4
+  m_EditorClassIdentifier: 
+  levelCode: L03_4
+  levelName: "C\u1ED7 M\xE1y Ph\u1EABn N\u1ED9 - Behemoth (M\xE0n 10)"
+  chapter: 3
+  phase: 4
+  sinType: 3
+  bossId: behemoth
+  isSinMachineBoss: 1
+  maxTurns: 99
+  parMoves: 0
+  width: 7
+  height: 5
+  backdropSprite: {fileID: 0}
+  layout:
+  - .......
+  - .......
+  - .......
+  - .......
+  - ...P...

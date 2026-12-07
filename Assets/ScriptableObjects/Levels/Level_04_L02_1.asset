@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c426e014b1c31343a441517ef617e21, type: 3}
+  m_Name: Level_04_L02_1
+  m_EditorClassIdentifier: 
+  levelCode: L02_1
+  levelName: "Hoang M\u1EA1c V\xE0ng - N\u1EEF Qu\u1EF7 Canh C\u1EEDa (M\xE0n 4)"
+  chapter: 2
+  phase: 1
+  sinType: 5
+  bossId: 
+  isSinMachineBoss: 0
+  maxTurns: 36
+  parMoves: 35
+  width: 11
+  height: 10
+  backdropSprite: {fileID: 21300000, guid: b862f082ea84a7c41983fdbd5dc912a9, type: 3}
+  layout:
+  - '###########'
+  - '###SBBS####'
+  - '#PB.B$E####'
+  - '#SBS$.SDSE#'
+  - '##ESBS.BB!#'
+  - '##B.B.EB$B#'
+  - '##.B.BSB###'
+  - '###SB$SB###'
+  - '###SKBES###'
+  - '###########'

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9835a2536b0c534baa0518923f4d161, type: 3}
+  m_Name: SinTamer_AudioLibrary
+  m_EditorClassIdentifier: 
+  bgmMenu: {fileID: 8300000, guid: f89ed8659a9aeed40b949ec039dfa315, type: 3}
+  bgmGameplay: {fileID: 8300000, guid: 0868917105beed141be5e69482d24de3, type: 3}
+  bgmBossTension: {fileID: 8300000, guid: 408493de0a3071549b60f49481f94d36, type: 3}
+  bgmBossBattle: {fileID: 8300000, guid: 1f0d5be42cec46b4e994228e73452497, type: 3}
+  bgmLuminescent: {fileID: 8300000, guid: f0b2700e6de142947885602006b8942e, type: 3}
+  bgmTitanium: {fileID: 8300000, guid: 70f363d7999a89a4b81719253c935884, type: 3}
+  sfxStep: {fileID: 8300000, guid: a7b8e882cebde4049a1a2d59defb2d95, type: 3}
+  sfxBump:
+  - {fileID: 8300000, guid: 3d94166bbede5fc48a41a740c4586ee7, type: 3}
+  - {fileID: 8300000, guid: c7874cb452495244c9754a484711dafd, type: 3}
+  - {fileID: 8300000, guid: 8017a94815e4cbb418558a0db8ddae15, type: 3}
+  sfxRockKick:
+  - {fileID: 8300000, guid: e51d4427b8313634fb8c5e20234427f8, type: 3}
+  - {fileID: 8300000, guid: f558add037a82be4b9b7bf877c4e95fa, type: 3}
+  - {fileID: 8300000, guid: 5ee1086aeaca47a45a6a783c627b601e, type: 3}
+  sfxEnemyKick:
+  - {fileID: 8300000, guid: d7fb4e1b52d3baa42b28bb5600f358a6, type: 3}
+  - {fileID: 8300000, guid: 1332486db8694e3489a8618a1a6f4d25, type: 3}
+  - {fileID: 8300000, guid: 6c38ecd3013abdc4e85d87a896d4e78f, type: 3}
+  sfxEnemyDie:
+  - {fileID: 8300000, guid: 25e6464d4e845f44d9d1c46f1f9bbe30, type: 3}
+  - {fileID: 8300000, guid: 7513cb1e25bd2fc4e85436af469f7a18, type: 3}
+  - {fileID: 8300000, guid: 9d9860b094163a34bb7621220e83146a, type: 3}
+  sfxSpikesDamage:
+  - {fileID: 8300000, guid: c1031b8349c20224f9c5e824df5e3663, type: 3}
+  - {fileID: 8300000, guid: f454ba395e095e043a63008f192c0392, type: 3}
+  sfxKeyPickup: {fileID: 8300000, guid: 239c7abfa56e9dc4d813057313aeff54, type: 3}
+  sfxDoorOpen: {fileID: 8300000, guid: 7fe04281ca3767b48b00be9064e82dcc, type: 3}
+  sfxPlayerDeath: {fileID: 8300000, guid: 20551c6e4766c004f988ef0603a56202, type: 3}
+  sfxMachineStart: {fileID: 8300000, guid: bf65948bd1d30eb459c435ceb3b3b2ac, type: 3}
+  sfxMachineLoop: {fileID: 8300000, guid: 858937ef9b8a08c488d1fa2e8a56ecfe, type: 3}
+  sfxMachineOff: {fileID: 8300000, guid: b43dbcd7c3b155843afe262c480169cd, type: 3}
+  sfxChainBlink:
+  - {fileID: 8300000, guid: ac840dd365f216445a60ff47a7f5045a, type: 3}
+  - {fileID: 8300000, guid: 39a5ed40f52c5894fafa93aa2a4417c4, type: 3}
+  - {fileID: 8300000, guid: 6244f7f3065b85f449a9218c9d1c4e6c, type: 3}
+  - {fileID: 8300000, guid: edbcce84ff3473d4fb1c02983c7940b5, type: 3}
+  sfxChainShow:
+  - {fileID: 8300000, guid: b761b614414b7084096fa1865c79a9cd, type: 3}
+  - {fileID: 8300000, guid: 38d8f1c62852d2940a76fea47f4e1e67, type: 3}
+  sfxChainMove:
+  - {fileID: 8300000, guid: ca9ab2dbce658e44aa1f8a2f7a685082, type: 3}
+  - {fileID: 8300000, guid: 2483377284b80a24394870e51bab43df, type: 3}
+  - {fileID: 8300000, guid: 250aabc29a1367646a824f2e28d2ee52, type: 3}
+  - {fileID: 8300000, guid: f682c9320829a45488da6ad781919d2b, type: 3}
+  sfxChainKickLeft:
+  - {fileID: 8300000, guid: 8c491d53b2b4d7940837c39882938515, type: 3}
+  - {fileID: 8300000, guid: d562ebd637fab3f408772e9b88cdeec2, type: 3}
+  - {fileID: 8300000, guid: ba8e454cf22face4eae88ff34099a7eb, type: 3}
+  sfxChainKickRight:
+  - {fileID: 8300000, guid: 8d6658a58fd997549a62dc1536ed8a44, type: 3}
+  - {fileID: 8300000, guid: 250fd16b5d49eca43ba251867715fd9f, type: 3}
+  - {fileID: 8300000, guid: c029dd9aecd44ac4f886a3d84640ab58, type: 3}
+  sfxChainHitsPlayer:
+  - {fileID: 8300000, guid: b24f9bfeb45990c438bdece6d407faf1, type: 3}
+  - {fileID: 8300000, guid: c46e70d761e405d43b8d5ad89e5d4e93, type: 3}
+  - {fileID: 8300000, guid: fce3eb50eda2082459979e88601df742, type: 3}
+  sfxChainBreak:
+  - {fileID: 8300000, guid: 9adb8b7107f07064aae7abb360cdacf6, type: 3}
+  - {fileID: 8300000, guid: 792d315edc69a3d449079d74e70f2bd5, type: 3}
+  - {fileID: 8300000, guid: 55a5f5e8ca032694c8f7b21a7098afcd, type: 3}
+  sfxJudgementBind: {fileID: 8300000, guid: b7537aea9094b1e41bf802e38d49dde8, type: 3}
+  sfxJudgementSummon: {fileID: 8300000, guid: cfa95d7c5fcfddd45aa64c8fbbd293e3, type: 3}
+  sfxJudgementSpell: {fileID: 8300000, guid: 10db9a1e15f4fce4ba76ce4b2c2748a4, type: 3}
+  sfxUiConfirm: {fileID: 8300000, guid: e1f87c1934788474d8e65e04a363f8cc, type: 3}
+  sfxUiHighlight: {fileID: 8300000, guid: d2cf8d9964b01a943be17b48a16cac48, type: 3}
+  sfxDialogueSuccess: {fileID: 8300000, guid: c97e36954c2261e46a7b349b5099fbf1, type: 3}
+  sfxAchievementUnlock: {fileID: 8300000, guid: 12d444c77bcac57499ec99fcdfe6adf9, type: 3}

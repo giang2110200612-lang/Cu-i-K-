@@ -65,6 +65,17 @@ namespace SoulOfTheRelic
             PlayerPrefs.Save();
         }
 
+        public void UnlockAllLevelsForDemo()
+        {
+            if (allLevels == null || allLevels.Count == 0) allLevels = LevelDatabase.GetAllLevels(true);
+            int maxIdx = Mathf.Max(0, allLevels.Count - 1);
+            PlayerPrefs.SetInt(PREF_MAX_UNLOCKED, maxIdx);
+            PlayerPrefs.SetInt(PREF_HAS_SAVE, 1);
+            PlayerPrefs.Save();
+            AudioManager.Instance?.PlayKeyPickup();
+            Debug.Log($"[SIN TAMER] Đã mở khóa tất cả {allLevels.Count} màn chơi cho chế độ demo.");
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -229,6 +240,13 @@ namespace SoulOfTheRelic
 
         private void Update()
         {
+            if ((Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) &&
+                (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) &&
+                Input.GetKeyDown(KeyCode.U))
+            {
+                UnlockAllLevelsForDemo();
+            }
+
             if (HUDManager.Instance != null && HUDManager.Instance.IsPaused) return;
             if (AchievementUI.Instance != null && (AchievementUI.Instance.IsGalleryOpen || AchievementUI.Instance.LastClosedFrame == Time.frameCount)) return;
 

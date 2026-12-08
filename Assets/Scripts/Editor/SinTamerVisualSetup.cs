@@ -211,6 +211,7 @@ namespace SoulOfTheRelic.Editor
             SetTex(csSo, "inspectorMenuBtnIdle", "Assets/Sprites/UI/helltaker_menu_btn_idle.png");
             SetTex(csSo, "inspectorMenuBtnActive", "Assets/Sprites/UI/helltaker_menu_btn_active.png");
             SetTex(csSo, "inspectorAppLogo", "Assets/Sprites/UI/sin_tamer_app_icon.png");
+            SetTex(csSo, "inspectorMenuTitleLogo", "Assets/Sprites/UI/sin_tamer_title_logo.png");
             SetTexArray(csSo, "inspectorIntroScenes", new string[]
             {
                 "Assets/Sprites/Cutscenes/Intro/intro_01_sofa.png",

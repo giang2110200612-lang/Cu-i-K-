@@ -220,6 +220,7 @@ namespace SoulOfTheRelic
         public Texture2D inspectorMenuBtnIdle;
         public Texture2D inspectorMenuBtnActive;
         public Texture2D inspectorAppLogo;
+        public Texture2D inspectorMenuTitleLogo;
         public Texture2D[] inspectorIntroScenes;
         public Texture2D[] inspectorCh1ToCh2Scenes;
         public Texture2D[] inspectorCh2ToCh3Scenes;
@@ -231,6 +232,7 @@ namespace SoulOfTheRelic
         private int levelSelectIndex = 0;
         private int levelSelectHovered = -1;
         private Texture2D texMainMenuArt;
+        private Texture2D texMenuTitleLogo;
         private Texture2D texMenuBtnIdle;
         private Texture2D texMenuBtnActive;
         private Texture2D texBossSkullCrown;
@@ -381,6 +383,7 @@ namespace SoulOfTheRelic
 
             const string dirUi = "Assets/Sprites/UI/";
             texMainMenuArt    = inspectorMainMenuArt != null ? inspectorMainMenuArt : LoadPng(dirUi + "main_menu_7_sins.png");
+            texMenuTitleLogo  = inspectorMenuTitleLogo != null ? inspectorMenuTitleLogo : LoadPng(dirUi + "sin_tamer_title_logo.png");
             texMenuBtnIdle    = inspectorMenuBtnIdle != null ? inspectorMenuBtnIdle : LoadPng(dirUi + "helltaker_menu_btn_idle.png");
             texMenuBtnActive  = inspectorMenuBtnActive != null ? inspectorMenuBtnActive : LoadPng(dirUi + "helltaker_menu_btn_active.png");
             texBossSkullCrown = LoadPng(dirUi + "level_select_boss_skull_crown.png");
@@ -992,25 +995,30 @@ namespace SoulOfTheRelic
 
         private void DrawMainMenuGUI(float sw, float sh, float uiScale)
         {
-            // Upper hero art showcase matching Helltaker (media_1795723155567_f2fb9b69): 7 Demonesses Silhouettes
-            float floatY = Mathf.Sin(totalElapsed * 1.15f) * 3.0f * uiScale;
+            // Upper hero art showcase: static positioning, anchor top edge so crown & horns of center queen are never cropped
             float panelH = sh * 0.56f;
-            float aspect = 2048f / 1152f;
-            float artW = Mathf.Min(sw, panelH * aspect);
-            float artH = artW / aspect;
-            // Let artwork comfortably span upper showcase width cleanly while fading into bottom obsidian deck
-            if (artW < sw * 0.86f)
-            {
-                artW = sw * 0.88f;
-                artH = Mathf.Min(panelH, artW / aspect);
-            }
+            float texAspect = (texMainMenuArt != null && texMainMenuArt.height > 0)
+                ? (float)texMainMenuArt.width / texMainMenuArt.height
+                : (2048f / 1152f);
+            float topPad = 6f * uiScale;
+            float availH = Mathf.Max(120f, panelH - topPad);
+            const float minVisibleV = 0.70f;
+            float maxArtW = availH * (texAspect / minVisibleV);
+            float artW = Mathf.Min(sw * 0.92f, maxArtW);
+            float fullH = artW / texAspect;
+            float artH = Mathf.Min(availH, fullH);
+            float visibleV = Mathf.Clamp(artH / Mathf.Max(1f, fullH), minVisibleV, 1f);
             float artX = (sw - artW) * 0.5f;
-            float artY = Mathf.Max(0f, (panelH - artH) * 0.45f) + floatY;
+            float artY = topPad + Mathf.Max(0f, (availH - artH) * 0.35f);
 
             if (texMainMenuArt != null)
             {
                 GUI.color = Color.white;
-                GUI.DrawTexture(new Rect(artX, artY, artW, artH), texMainMenuArt, ScaleMode.ScaleAndCrop);
+                GUI.DrawTextureWithTexCoords(
+                    new Rect(artX, artY, artW, artH),
+                    texMainMenuArt,
+                    new Rect(0f, 1f - visibleV, 1f, visibleV),
+                    true);
             }
 
             // Crimson horizon vignette bar gently framing the bottom transition between art & menu
@@ -1023,17 +1031,39 @@ namespace SoulOfTheRelic
             }
             GUI.color = Color.white;
 
-            // Clean Helltaker-style crimson title emblem below divider
+            // Static clean title & divider styling matching Cutscene typography
             menuSubStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(27f * uiScale), 18, 38);
-            Color pulseCrimson = Color.Lerp(new Color(0.92f, 0.24f, 0.26f), new Color(1.0f, 0.36f, 0.32f), 0.5f + 0.5f * Mathf.Sin(totalElapsed * 2.2f));
+            Color menuAccentCrimson = new Color(0.92f, 0.24f, 0.26f);
 
             if (showLevelSelect)
             {
-                DrawLevelSelectDeck(sw, sh, uiScale, pulseCrimson);
+                DrawLevelSelectDeck(sw, sh, uiScale, menuAccentCrimson);
                 return;
             }
 
-            DrawShadowedText(new Rect(0f, sh * 0.578f, sw, 36f * uiScale), "•  SIN TAMER  •", menuSubStyle, pulseCrimson);
+            float btnW = Mathf.Clamp(sw * 0.56f, 440f, 820f);
+            float btnH = Mathf.Clamp(42f * uiScale, 32f, 52f);
+            float gap = 7f * uiScale;
+            float startY = sh * 0.652f;
+            float btnX = (sw - btnW) * 0.5f;
+
+            if (texMenuTitleLogo != null)
+            {
+                float logoAspect = (float)texMenuTitleLogo.width / Mathf.Max(1, texMenuTitleLogo.height);
+                float logoH = Mathf.Clamp(58f * uiScale, 42f, 78f);
+                float logoW = Mathf.Min(sw * 0.62f, logoH * logoAspect);
+                logoH = logoW / logoAspect;
+
+                float dividerY = panelH - 6f * uiScale;
+                float logoCenterY = (dividerY + startY) * 0.5f;
+
+                GUI.color = Color.white;
+                GUI.DrawTexture(new Rect((sw - logoW) * 0.5f, logoCenterY - logoH * 0.5f, logoW, logoH), texMenuTitleLogo, ScaleMode.ScaleToFit);
+            }
+            else
+            {
+                DrawShadowedText(new Rect(0f, sh * 0.578f, sw, 36f * uiScale), "•  SIN TAMER  •", menuSubStyle, new Color(0.95f, 0.92f, 0.89f));
+            }
 
             int achUnlocked = AchievementManager.Instance != null ? AchievementManager.Instance.GetUnlockedCount() : 0;
             int achTotal = AchievementManager.Instance != null ? AchievementManager.Instance.GetTotalCount() : 12;
@@ -1045,12 +1075,6 @@ namespace SoulOfTheRelic
                 $"THÀNH TỰU  ({achUnlocked}/{achTotal})",
                 "THOÁT"
             };
-
-            float btnW = Mathf.Clamp(sw * 0.56f, 440f, 820f);
-            float btnH = Mathf.Clamp(44f * uiScale, 32f, 56f);
-            float gap = 8f * uiScale;
-            float startY = sh * 0.640f;
-            float btnX = (sw - btnW) * 0.5f;
 
             menuBtnStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(20.5f * uiScale), 15, 28);
             bool blockMenuInput = AchievementUI.Instance != null && AchievementUI.Instance.IsGalleryOpen;

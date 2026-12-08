@@ -174,49 +174,48 @@ namespace SoulOfTheRelic
 
         private void LoadHUDTextures()
         {
-            texSkull = inspectorSkull != null ? inspectorSkull : LoadTexture("Assets/Sprites/UI/ui_turn_skull.png");
-            texPortraitSin = inspectorPortraitSin != null
-                          ? inspectorPortraitSin
-                          : (LoadTexture("Assets/Sprites/Portraits/portrait_sin.png")
-                          ?? LoadTexture("Assets/Sprites/Portraits/portrait_kurosaki.jpg"));
+            texSkull = LoadTexture("Assets/Sprites/UI/ui_turn_skull.png") ?? inspectorSkull;
+            texPortraitSin = LoadTexture("Assets/Sprites/Portraits/portrait_sin.png")
+                          ?? LoadTexture("Assets/Sprites/Portraits/portrait_kurosaki.jpg")
+                          ?? inspectorPortraitSin;
             texPortraitBelphegorSad = LoadTexture("Assets/Sprites/Portraits/portrait_belphegor_sad.png");
             texPortraitBelphegorHappy = LoadTexture("Assets/Sprites/Portraits/portrait_belphegor_happy.png");
             texPortraitBelphegorDisappointed = LoadTexture("Assets/Sprites/Portraits/portrait_belphegor_disappointed.png");
             texPortraitBelphegorAngry = LoadTexture("Assets/Sprites/Portraits/portrait_belphegor_angry.png");
-            texPortraitBelphegor = inspectorPortraitBelphegor != null
-                ? inspectorPortraitBelphegor
-                : (texPortraitBelphegorSad ?? LoadTexture("Assets/Sprites/Portraits/portrait_belphegor.png"));
+            texPortraitBelphegor = texPortraitBelphegorSad
+                ?? LoadTexture("Assets/Sprites/Portraits/portrait_belphegor.png")
+                ?? inspectorPortraitBelphegor;
             texPortraitBeelzebub = LoadTexture("Assets/Sprites/Portraits/portrait_beelzebub.jpg");
             texPortraitLucifer = LoadTexture("Assets/Sprites/Portraits/portrait_lucifer.jpg");
-            texPortraitImper = inspectorPortraitImper != null ? inspectorPortraitImper : LoadTexture("Assets/Sprites/Portraits/portrait_imper.png");
+            texPortraitImper = LoadTexture("Assets/Sprites/Portraits/portrait_imper.png") ?? inspectorPortraitImper;
             texPortraitImperHappy = LoadTexture("Assets/Sprites/Portraits/portrait_imper_happy.png");
             texPortraitImperDisappointed = LoadTexture("Assets/Sprites/Portraits/portrait_imper_disappointed.png");
             texPortraitImperAngry = LoadTexture("Assets/Sprites/Portraits/portrait_imper_angry.png");
-            texPortraitMammon = inspectorPortraitMammon != null ? inspectorPortraitMammon : LoadTexture("Assets/Sprites/Portraits/portrait_mammon.png");
+            texPortraitMammon = LoadTexture("Assets/Sprites/Portraits/portrait_mammon.png") ?? inspectorPortraitMammon;
             texPortraitMammonHappy = LoadTexture("Assets/Sprites/Portraits/portrait_mammon_happy.png");
             texPortraitMammonDisappointed = LoadTexture("Assets/Sprites/Portraits/portrait_mammon_disappointed.png");
             texPortraitMammonAngry = LoadTexture("Assets/Sprites/Portraits/portrait_mammon_angry.png");
-            texPortraitImphero = inspectorPortraitImphero != null ? inspectorPortraitImphero : LoadTexture("Assets/Sprites/Portraits/portrait_imphero.png");
+            texPortraitImphero = LoadTexture("Assets/Sprites/Portraits/portrait_imphero.png") ?? inspectorPortraitImphero;
             texPortraitImpheroHappy = LoadTexture("Assets/Sprites/Portraits/portrait_imphero_happy.png");
             texPortraitImpheroDisappointed = LoadTexture("Assets/Sprites/Portraits/portrait_imphero_disappointed.png");
             texPortraitImpheroAngry = LoadTexture("Assets/Sprites/Portraits/portrait_imphero_angry.png");
-            texPortraitBehemoth = inspectorPortraitBehemoth != null ? inspectorPortraitBehemoth : LoadTexture("Assets/Sprites/Portraits/portrait_behemoth.png");
+            texPortraitBehemoth = LoadTexture("Assets/Sprites/Portraits/portrait_behemoth.png") ?? inspectorPortraitBehemoth;
             texPortraitBehemothHappy = LoadTexture("Assets/Sprites/Portraits/portrait_behemoth_happy.png");
             texPortraitBehemothDisappointed = LoadTexture("Assets/Sprites/Portraits/portrait_behemoth_disappointed.png");
             texPortraitBehemothAngry = LoadTexture("Assets/Sprites/Portraits/portrait_behemoth_angry.png");
-            texFrameLeft = inspectorFrameLeft != null ? inspectorFrameLeft : LoadTexture("Assets/Sprites/UI/frame_tamer_left.png");
-            texFrameRight = inspectorFrameRight != null ? inspectorFrameRight : LoadTexture("Assets/Sprites/UI/frame_tamer_right.png");
-            texDialogueBG = inspectorDialogueBG != null ? inspectorDialogueBG : LoadTexture("Assets/Sprites/UI/dialogueBG_hell.png");
-            texDialogueBGSwamp = inspectorDialogueBGSwamp != null ? inspectorDialogueBGSwamp : LoadTexture("Assets/Sprites/UI/dialogueBG_swamp.png");
-            texDialogueBGDesert = inspectorDialogueBGDesert != null ? inspectorDialogueBGDesert : LoadTexture("Assets/Sprites/UI/dialogueBG_desert.png");
-            texDialogueBGWrath = inspectorDialogueBGWrath != null ? inspectorDialogueBGWrath : LoadTexture("Assets/Sprites/Environment/SinMachine/sm_dialogue_bg_wrath.png");
-            texDialogueBtn = inspectorDialogueBtn != null ? inspectorDialogueBtn : LoadTexture("Assets/Sprites/UI/dialogue_button.png");
-            texDialogueBtnActive = inspectorDialogueBtnActive != null ? inspectorDialogueBtnActive : LoadTexture("Assets/Sprites/UI/dialogue_button_active.png");
+            texFrameLeft = LoadTexture("Assets/Sprites/UI/frame_tamer_left.png") ?? inspectorFrameLeft;
+            texFrameRight = LoadTexture("Assets/Sprites/UI/frame_tamer_right.png") ?? inspectorFrameRight;
+            texDialogueBG = LoadTexture("Assets/Sprites/UI/dialogueBG_hell.png") ?? inspectorDialogueBG;
+            texDialogueBGSwamp = LoadTexture("Assets/Sprites/UI/dialogueBG_swamp.png") ?? inspectorDialogueBGSwamp;
+            texDialogueBGDesert = LoadTexture("Assets/Sprites/UI/dialogueBG_desert.png") ?? inspectorDialogueBGDesert;
+            texDialogueBGWrath = LoadTexture("Assets/Sprites/Environment/SinMachine/sm_dialogue_bg_wrath.png") ?? inspectorDialogueBGWrath;
+            texDialogueBtn = LoadTexture("Assets/Sprites/UI/dialogue_button.png") ?? inspectorDialogueBtn;
+            texDialogueBtnActive = LoadTexture("Assets/Sprites/UI/dialogue_button_active.png") ?? inspectorDialogueBtnActive;
             texDialogueBooper = LoadTexture("Assets/Sprites/UI/dialogue_booper.png");
-            texDialogueSuccessBanner = inspectorDialogueSuccessBanner != null ? inspectorDialogueSuccessBanner : LoadTexture("Assets/Sprites/UI/dialogue_success_banner.png");
+            texDialogueSuccessBanner = LoadTexture("Assets/Sprites/UI/dialogue_success_banner.png") ?? inspectorDialogueSuccessBanner;
             texDialogueSuccessRays = LoadTexture("Assets/Sprites/UI/dialogue_success_rays.png");
-            texPausePanel = inspectorPausePanel != null ? inspectorPausePanel : LoadTexture("Assets/Sprites/UI/helltaker_pause_panel.png");
-            texMarkPanel = inspectorMarkPanel != null ? inspectorMarkPanel : LoadTexture("Assets/Sprites/UI/helltaker_mark_panel.png");
+            texPausePanel = LoadTexture("Assets/Sprites/UI/helltaker_pause_panel.png") ?? inspectorPausePanel;
+            texMarkPanel = LoadTexture("Assets/Sprites/UI/helltaker_mark_panel.png") ?? inspectorMarkPanel;
             texMarkHalo = LoadTexture("Assets/Sprites/UI/helltaker_mark_halo.png");
             texPauseBtnIdle = LoadTexture("Assets/Sprites/UI/helltaker_menu_btn_idle.png");
             texPauseBtnActive = LoadTexture("Assets/Sprites/UI/helltaker_menu_btn_active.png");

@@ -342,50 +342,43 @@ namespace SoulOfTheRelic
             texSolidWhite.Apply();
 
             const string dirCh = "Assets/Sprites/Cutscenes/Ch1ToCh2/";
-            texPortalErupt = (inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 0 && inspectorCh1ToCh2Scenes[0] != null)
-                ? inspectorCh1ToCh2Scenes[0]
-                : (LoadPng(dirCh + "scene_1_portal_erupt.png") ?? LoadPng(dirCh + "scene_swamp_teleport_base.png"));
-            texVortex = (inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 1 && inspectorCh1ToCh2Scenes[1] != null)
-                ? inspectorCh1ToCh2Scenes[1]
-                : LoadPng(dirCh + "scene_3_vortex.png");
-            texWakeup = (inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 2 && inspectorCh1ToCh2Scenes[2] != null)
-                ? inspectorCh1ToCh2Scenes[2]
-                : LoadPng(dirCh + "scene_4_wakeup.png");
-            texDesert = (inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 3 && inspectorCh1ToCh2Scenes[3] != null)
-                ? inspectorCh1ToCh2Scenes[3]
-                : LoadPng(dirCh + "scene_5_desert.png");
+            texPortalErupt = LoadPng(dirCh + "scene_1_portal_erupt.png")
+                ?? LoadPng(dirCh + "scene_swamp_teleport_base.png")
+                ?? ((inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 0) ? inspectorCh1ToCh2Scenes[0] : null);
+            texVortex = LoadPng(dirCh + "scene_3_vortex.png")
+                ?? ((inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 1) ? inspectorCh1ToCh2Scenes[1] : null);
+            texWakeup = LoadPng(dirCh + "scene_4_wakeup.png")
+                ?? ((inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 2) ? inspectorCh1ToCh2Scenes[2] : null);
+            texDesert = LoadPng(dirCh + "scene_5_desert.png")
+                ?? ((inspectorCh1ToCh2Scenes != null && inspectorCh1ToCh2Scenes.Length > 3) ? inspectorCh1ToCh2Scenes[3] : null);
 
             const string dirCh23 = "Assets/Sprites/Cutscenes/Ch2ToCh3/";
-            texCh2ToCh3PortalCalm = (inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 0 && inspectorCh2ToCh3Scenes[0] != null)
-                ? inspectorCh2ToCh3Scenes[0]
-                : (LoadPng(dirCh23 + "scene_1_desert_portal_calm.png") ?? texDesert);
-            texCh2ToCh3Vortex = (inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 1 && inspectorCh2ToCh3Scenes[1] != null)
-                ? inspectorCh2ToCh3Scenes[1]
-                : (LoadPng(dirCh23 + "scene_2_hell_vortex.png") ?? texVortex);
-            texCh2ToCh3Heatwave = (inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 2 && inspectorCh2ToCh3Scenes[2] != null)
-                ? inspectorCh2ToCh3Scenes[2]
-                : (LoadPng(dirCh23 + "scene_3_hell_heatwave.png") ?? LoadPng("Assets/Sprites/Environment/map7_stage.png"));
-            texCh2ToCh3Smirk = (inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 3 && inspectorCh2ToCh3Scenes[3] != null)
-                ? inspectorCh2ToCh3Scenes[3]
-                : (LoadPng(dirCh23 + "scene_4_hell_smirk_begin.png") ?? LoadPng("Assets/Sprites/Environment/map7_stage.png"));
+            texCh2ToCh3PortalCalm = LoadPng(dirCh23 + "scene_1_desert_portal_calm.png")
+                ?? ((inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 0 && inspectorCh2ToCh3Scenes[0] != null) ? inspectorCh2ToCh3Scenes[0] : texDesert);
+            texCh2ToCh3Vortex = LoadPng(dirCh23 + "scene_2_hell_vortex.png")
+                ?? ((inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 1 && inspectorCh2ToCh3Scenes[1] != null) ? inspectorCh2ToCh3Scenes[1] : texVortex);
+            texCh2ToCh3Heatwave = LoadPng(dirCh23 + "scene_3_hell_heatwave.png")
+                ?? ((inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 2 && inspectorCh2ToCh3Scenes[2] != null) ? inspectorCh2ToCh3Scenes[2] : LoadPng("Assets/Sprites/Environment/map7_stage.png"));
+            texCh2ToCh3Smirk = LoadPng(dirCh23 + "scene_4_hell_smirk_begin.png")
+                ?? ((inspectorCh2ToCh3Scenes != null && inspectorCh2ToCh3Scenes.Length > 3 && inspectorCh2ToCh3Scenes[3] != null) ? inspectorCh2ToCh3Scenes[3] : LoadPng("Assets/Sprites/Environment/map7_stage.png"));
 
             const string dirIn = "Assets/Sprites/Cutscenes/Intro/";
-            texLoadingSplash = inspectorLoadingSplash != null ? inspectorLoadingSplash : LoadPng(dirIn + "loading_splash.png");
+            texLoadingSplash = LoadPng(dirIn + "loading_splash.png") ?? inspectorLoadingSplash;
             texIntroScenes = new Texture2D[]
             {
-                (inspectorIntroScenes != null && inspectorIntroScenes.Length > 0 && inspectorIntroScenes[0] != null) ? inspectorIntroScenes[0] : LoadPng(dirIn + "intro_01_sofa.png"),
-                (inspectorIntroScenes != null && inspectorIntroScenes.Length > 1 && inspectorIntroScenes[1] != null) ? inspectorIntroScenes[1] : LoadPng(dirIn + "intro_02_dream.png"),
-                (inspectorIntroScenes != null && inspectorIntroScenes.Length > 2 && inspectorIntroScenes[2] != null) ? inspectorIntroScenes[2] : LoadPng(dirIn + "intro_03_crash.png"),
-                (inspectorIntroScenes != null && inspectorIntroScenes.Length > 3 && inspectorIntroScenes[3] != null) ? inspectorIntroScenes[3] : LoadPng(dirIn + "intro_04_forest.png"),
-                (inspectorIntroScenes != null && inspectorIntroScenes.Length > 4 && inspectorIntroScenes[4] != null) ? inspectorIntroScenes[4] : LoadPng(dirIn + "intro_05_guide.png"),
-                (inspectorIntroScenes != null && inspectorIntroScenes.Length > 5 && inspectorIntroScenes[5] != null) ? inspectorIntroScenes[5] : LoadPng(dirIn + "intro_06_ruins.png")
+                LoadPng(dirIn + "intro_01_sofa.png") ?? ((inspectorIntroScenes != null && inspectorIntroScenes.Length > 0) ? inspectorIntroScenes[0] : null),
+                LoadPng(dirIn + "intro_02_dream.png") ?? ((inspectorIntroScenes != null && inspectorIntroScenes.Length > 1) ? inspectorIntroScenes[1] : null),
+                LoadPng(dirIn + "intro_03_crash.png") ?? ((inspectorIntroScenes != null && inspectorIntroScenes.Length > 2) ? inspectorIntroScenes[2] : null),
+                LoadPng(dirIn + "intro_04_forest.png") ?? ((inspectorIntroScenes != null && inspectorIntroScenes.Length > 3) ? inspectorIntroScenes[3] : null),
+                LoadPng(dirIn + "intro_05_guide.png") ?? ((inspectorIntroScenes != null && inspectorIntroScenes.Length > 4) ? inspectorIntroScenes[4] : null),
+                LoadPng(dirIn + "intro_06_ruins.png") ?? ((inspectorIntroScenes != null && inspectorIntroScenes.Length > 5) ? inspectorIntroScenes[5] : null)
             };
 
             const string dirUi = "Assets/Sprites/UI/";
-            texMainMenuArt    = inspectorMainMenuArt != null ? inspectorMainMenuArt : LoadPng(dirUi + "main_menu_7_sins.png");
-            texMenuTitleLogo  = inspectorMenuTitleLogo != null ? inspectorMenuTitleLogo : LoadPng(dirUi + "sin_tamer_title_logo.png");
-            texMenuBtnIdle    = inspectorMenuBtnIdle != null ? inspectorMenuBtnIdle : LoadPng(dirUi + "helltaker_menu_btn_idle.png");
-            texMenuBtnActive  = inspectorMenuBtnActive != null ? inspectorMenuBtnActive : LoadPng(dirUi + "helltaker_menu_btn_active.png");
+            texMainMenuArt    = LoadPng(dirUi + "main_menu_7_sins.png") ?? inspectorMainMenuArt;
+            texMenuTitleLogo  = LoadPng(dirUi + "sin_tamer_title_logo.png") ?? inspectorMenuTitleLogo;
+            texMenuBtnIdle    = LoadPng(dirUi + "helltaker_menu_btn_idle.png") ?? inspectorMenuBtnIdle;
+            texMenuBtnActive  = LoadPng(dirUi + "helltaker_menu_btn_active.png") ?? inspectorMenuBtnActive;
             texBossSkullCrown = LoadPng(dirUi + "level_select_boss_skull_crown.png");
             texMiniBossSkull  = LoadPng(dirUi + "level_select_miniboss_skull.png");
             texLevelLock      = LoadPng(dirUi + "level_select_lock.png");
@@ -1443,7 +1436,7 @@ namespace SoulOfTheRelic
             GUI.color = new Color(1f, 1f, 1f, entryAlpha);
             if (baseTex != null)
             {
-                GUI.DrawTexture(new Rect(drawX, drawY, drawW, drawH), baseTex, ScaleMode.ScaleToFit);
+                GUI.DrawTexture(new Rect(drawX, drawY, drawW, drawH), baseTex, ScaleMode.ScaleAndCrop);
             }
 
             if (beat.flashGoldOnStart && beatElapsed < 0.45f && texSolidWhite != null)

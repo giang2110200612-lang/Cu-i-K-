@@ -636,11 +636,25 @@ namespace SoulOfTheRelic.Editor
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
+        private static Texture2D LoadUiTextureAsset(string path)
+        {
+            if (File.Exists(path))
+            {
+                TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer != null && importer.npotScale != TextureImporterNPOTScale.None)
+                {
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.SaveAndReimport();
+                }
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
         private static void SetTex(SerializedObject so, string propName, string path)
         {
             SerializedProperty prop = so.FindProperty(propName);
             if (prop == null) return;
-            prop.objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            prop.objectReferenceValue = LoadUiTextureAsset(path);
         }
 
         private static void SetTexArray(SerializedObject so, string propName, string[] paths)
@@ -650,7 +664,7 @@ namespace SoulOfTheRelic.Editor
             prop.arraySize = paths.Length;
             for (int i = 0; i < paths.Length; i++)
             {
-                prop.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(paths[i]);
+                prop.GetArrayElementAtIndex(i).objectReferenceValue = LoadUiTextureAsset(paths[i]);
             }
         }
 

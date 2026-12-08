@@ -148,6 +148,30 @@ namespace SoulOfTheRelic.Editor
             EnsureSceneInBuildSettings();
             PlayerSettings.productName = "SIN TAMER";
             ApplyGameIcon();
+            EnsureUiAndCutsceneTexturesKeepNativeAspect();
+        }
+
+        private static void EnsureUiAndCutsceneTexturesKeepNativeAspect()
+        {
+            if (!Directory.Exists("Assets/Sprites")) return;
+
+            string[] guids = AssetDatabase.FindAssets("t:Texture2D", new string[] { "Assets/Sprites" });
+            int updatedCount = 0;
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string assetPath = AssetDatabase.GUIDToAssetPath(guids[i]);
+                TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                if (importer != null && importer.npotScale != TextureImporterNPOTScale.None)
+                {
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.SaveAndReimport();
+                    updatedCount++;
+                }
+            }
+            if (updatedCount > 0)
+            {
+                Debug.Log($"[SinTamerBuild] Đã giữ nguyên tỷ lệ gốc (NPOTScale.None) cho {updatedCount} ảnh trong Assets/Sprites.");
+            }
         }
 
         private static void EnsureSceneInBuildSettings()
